@@ -1,4 +1,4 @@
-# Pinned to agents@v0.43.0 (commit 7ab05564b), matching the fullsend@v0.43.0
+# Pinned to agents@v0.57.1 (commit ea29de9b), matching the fullsend@v0.57.1
 # CLI our own .github/workflows/fullsend.yaml pins — these are companion
 # releases cut together, so this is the harness content the installed CLI
 # was actually built and tested against.
