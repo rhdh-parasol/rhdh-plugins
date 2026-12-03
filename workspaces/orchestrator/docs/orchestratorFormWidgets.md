@@ -41,10 +41,14 @@ Implementation of the HTTP endpoints is out of the scope of this library, they a
   - [ActiveMultiSelect widget](#activemultiselect-widget)
     - [ActiveMultiSelect Data Fetching and validation](#activemultiselect-data-fetching-and-validation)
     - [ActiveMultiSelect widget ui:props](#activemultiselect-widget-uiprops)
+  - [ActiveBoolean widget](#activeboolean-widget)
+    - [ActiveBoolean Data Fetching](#activeboolean-data-fetching)
+    - [ActiveBoolean widget ui:props](#activeboolean-widget-uiprops)
   - [ActiveText widget](#activetext-widget)
     - [ActiveText Data Fetching](#activetext-data-fetching)
     - [Dynamic Text Templating](#dynamic-text-templating)
     - [ActiveText widget ui:props](#activetext-widget-uiprops)
+  - [Field-level help (`ui:fieldHelp`)](#field-level-help-uifieldhelp)
   - [Field-Level Validation](#field-level-validation)
     - [Validation on Blur](#validation-on-blur)
     - [Validation on Change](#validation-on-change)
@@ -61,6 +65,11 @@ Implementation of the HTTP endpoints is out of the scope of this library, they a
   - [Hiding Fields](#hiding-fields)
     - [Example Usage](#example-usage)
   - [Customization](#customization)
+  - [Creating custom Active widgets](#creating-custom-active-widgets)
+    - [Public Active API (`./active`)](#public-active-api-active)
+    - [Registering a custom widget](#registering-a-custom-widget)
+    - [Reference example](#reference-example)
+    - [API reference](#api-reference)
 
 ## Context
 
@@ -437,6 +446,69 @@ The widget supports following `ui:props`:
 
 [Check more details](#content-of-uiprops)
 
+## ActiveBoolean widget
+
+Referenced as: `"ui:widget": "ActiveBoolean"`.
+
+A smart boolean component based on the [@mui/material/Checkbox](https://mui.com/material-ui/api/checkbox/) keeping look&feel with other RJSF-default fields.
+
+This widget enables boolean (checkbox) fields to dynamically fetch their values from external APIs and respond to form changes, following the same patterns as other Active widgets.
+
+### ActiveBoolean Data Fetching
+
+When instantiated, it loads (prefetch) the **default** value using a single HTTP call based on the `fetch:*` from the `ui:props`.
+
+Once fetched, the `fetch:response:value` selector is used to pick the default value.
+This selector is expected to resolve into a boolean value, or a value that can be coerced to boolean:
+
+- Boolean values: `true`, `false`
+- String values: `"true"`, `"false"`, `"1"`, `"0"` (case-insensitive)
+- Numeric values: `1` (true), `0` (false), any non-zero number (true)
+
+The data are further re-fetched if the value of one of the `fetch:retrigger` referenced values is changed.
+If the `fetch:retrigger` is omitted, the fetch is issued just once to preload the data.
+
+Because a checkbox's default value only applies when the field is initially unchecked, any changes to the returned value in subsequent requests are ignored if the user has already interacted with the field.
+If you want to keep the field unchanged until the user interacts with it, set `fetch:skipInitialValue` to `true`.
+
+**Example:**
+
+```json
+"enableFeature": {
+  "type": "boolean",
+  "title": "Enable Advanced Features",
+  "ui:widget": "ActiveBoolean",
+  "ui:props": {
+    "fetch:url": "https://api.example.com/feature-flags?tenant=$${{current.tenantId}}",
+    "fetch:response:value": "features.advanced.enabled",
+    "fetch:response:default": false,
+    "fetch:retrigger": ["current.tenantId"]
+  }
+}
+```
+
+### ActiveBoolean widget ui:props
+
+The widget supports following `ui:props`:
+
+- fetch:url
+- fetch:headers
+- fetch:method
+- fetch:body
+- fetch:retrigger
+- fetch:clearOnRetrigger
+- fetch:retry:maxAttempts
+- fetch:retry:delay
+- fetch:retry:backoff
+- fetch:retry:statusCodes
+- fetch:error:ignoreUnready
+- fetch:error:silent
+- fetch:skipInitialValue
+- fetch:response:value
+- fetch:response:default
+
+[Check more details](#content-of-uiprops)
+
 ## ActiveText widget
 
 Referenced as: `"ui:widget": "ActiveText"`.
@@ -547,6 +619,75 @@ The widget supports the following `ui:props` (for detailed information on each, 
 - `fetch:retry:delay`: Initial delay (ms) before the first retry
 - `fetch:retry:backoff`: Backoff multiplier applied to the delay
 - `fetch:retry:statusCodes`: Optional list of status codes to retry
+
+## Field-level help (`ui:fieldHelp`)
+
+Authors can attach **on-demand** help to Active form fields with `ui:fieldHelp`. End users see a **"?"** icon next to the field label and open richer guidance only when they need it.
+
+This is different from the field `description` / `ui:description`, which stays as the short text always shown under the input.
+
+Supported on: `ActiveTextInput`, `ActiveText`, `ActiveDropdown`, `ActiveMultiSelect`, and `ActiveBoolean`.
+
+### Description vs field help
+
+|            | Always-visible description | On-demand field help (`ui:fieldHelp`)   |
+| ---------- | -------------------------- | --------------------------------------- |
+| Where      | Under the input            | "?" next to the label                   |
+| When shown | Always                     | On hover / keyboard focus               |
+| Content    | Short plain helper text    | Title, markdown body, optional doc link |
+
+### Example
+
+```json
+{
+  "component": {
+    "type": "string",
+    "title": "Component",
+    "description": "The catalog component this workflow will be associated with",
+    "ui:widget": "ActiveTextInput",
+    "ui:fieldHelp": {
+      "title": "Component",
+      "body": "Choose the **catalog Component** this workflow run should be linked to.\n\n- The selection appears on the run detail page and in catalog relations.\n- Use search to filter by component name.",
+      "link": {
+        "label": "Learn more",
+        "url": "https://example.com/docs/components"
+      }
+    }
+  }
+}
+```
+
+### Localization example
+
+Provide author-written translations in the schema. The UI shows the text for the user's RHDH language. Missing locales fall back to `en`, then `default`, then the first available entry. There is **no auto-translation**.
+
+```json
+{
+  "component": {
+    "type": "string",
+    "title": "Component",
+    "ui:widget": "ActiveTextInput",
+    "ui:fieldHelp": {
+      "en": {
+        "title": "Component",
+        "body": "Choose the **catalog Component** this workflow run should be linked to.",
+        "link": {
+          "label": "Learn more",
+          "url": "https://example.com/docs/components"
+        }
+      },
+      "fr": {
+        "title": "Composant",
+        "body": "Choisissez le **composant catalogue** auquel cette exécution doit être liée.",
+        "link": {
+          "label": "En savoir plus",
+          "url": "https://example.com/docs/components"
+        }
+      }
+    }
+  }
+}
+```
 
 ## Field-Level Validation
 
@@ -863,6 +1004,52 @@ orchestrator:
 
 All values in this namespace are exposed to the frontend and must not contain secrets.
 
+#### Nested Configuration
+
+You can organize related parameters using nested objects (supported since v2.0+):
+
+```yaml
+orchestrator:
+  rjsf-widgets:
+    # Nested structures for widget-specific config
+    app-registration:
+      xParams:
+        name: app-registration
+        version: 0.21.0
+      environment: production
+
+    cloud-run:
+      xParams:
+        name: cloud-run
+        version: 1.0.0
+      region: us-central1
+
+    # Flat keys still work (backward compatible)
+    globalTimeout: '30s'
+    defaultEnvironment: production
+```
+
+**Accessing nested values in workflow schemas:**
+
+Access nested configuration using dot-path notation in templates:
+
+```json
+{
+  "ui:widget": "ActiveText",
+  "ui:props": {
+    "ui:text": "Deploying $${{rjsfConfig.app-registration.xParams.name}} v$${{rjsfConfig.app-registration.xParams.version}}"
+  }
+}
+```
+
+**Important notes:**
+
+- Templates resolve **leaf values only** (primitive strings, numbers, booleans)
+- Numbers and booleans are converted to strings: `version: 0.21.0` → `"0.21.0"`
+- Missing paths return `undefined` without crashing the form
+- Existing flat configurations continue to work
+- You can mix flat and nested keys in the same section
+
 |                                 Key Family                                  |                                                      Key                                                       |                                                                                                                                                                                                                                     Value of at runtime\<br\>(skipping promises for simplicity)                                                                                                                                                                                                                                     |
 | :-------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |                                   current                                   |                                           \[whatever property name\]                                           |                                                                                                                    Value of other field/property of the form. The properties build hierarchy separated by `.` (dots) matching the structure of fields/objects defined by the data input schema. Arrays or branches of a complex object structure can be passed as well, data are encoded into JSON in that case.                                                                                                                    |
@@ -875,7 +1062,7 @@ All values in this namespace are exposed to the frontend and must not contain se
 | atlassianAuthApi githubAuthApi microsoftAuthApi gitlabAuthApi googleAuthApi |                                                  profileEmail                                                  |                                                                                                                                                                                                                                             ProfileInfoApi.getProfile(undefined).email                                                                                                                                                                                                                                              |
 | atlassianAuthApi githubAuthApi microsoftAuthApi gitlabAuthApi googleAuthApi |                                                  profileName                                                   |                                                                                                                                                                                                                                          ProfileInfoApi.getProfile(undefined).displayName                                                                                                                                                                                                                                           |
 |                                customAuthApi                                | One of: openIdToken, token, profileEmail, profileName (availability depends on custom-provided implementation) | Encapsulated access to custom-implemented authentication provider API. The provider API id must match its ApiRef id (as passed to `createApiRef()` when building the API). Full format: `[KEY_FAMILY].[PLUGIN_ID].[KEY]`. Example: `customAuthApi.my.auth.github-two.token` to access `OAuthApi.getAccessToken()` (if implemented) via custom apiRef created by: `createApiRef({id: 'my.auth.github-two'})`. See more info about [custom-provider implementation](https://backstage.io/docs/auth/#custom-scmauthapi-implementation) |
-|                                 rjsfConfig                                  |                                         orchestrator.\[whatever key\]                                          |                                                                                                                                                                                                                           configApi.getOptionalString(\`${orchestrator.rjsf-widgets.\[whatever key\]}\`)                                                                                                                                                                                                                            |
+|                                 rjsfConfig                                  |                                        \[whatever key or nested.path\]                                         |                                                                                                                                                                                       configApi.getOptionalString(\`orchestrator.rjsf-widgets.${key}\`). Supports dot-path notation for nested config (e.g., `app-registration.xParams.name`)                                                                                                                                                                                       |
 |                                   backend                                   |                                                    baseUrl                                                     |                                                                                                                                                                                                             configApi.getString('backend.baseUrl') - useful for building URLs with proxy without hardcoding the backend                                                                                                                                                                                                             |
 
 ## Retrieving Data from Backstage Catalog
@@ -1182,12 +1369,126 @@ Supported condition patterns are identical to `ui:hidden` (e.g., `when/is`,
 
 ## Customization
 
-The recommended approach for introducing customizations or other modifications is to contribute directly to [the library on GitHub](https://github.com/redhat-developer/rhdh-plugins/tree/main/workspaces/orchestrator/plugins/orchestrator-form-widgets).
-This ensures your changes are included in upcoming official releases and will get later maintenance.
+For product-wide improvements, contribute directly to [the library on GitHub](https://github.com/redhat-developer/rhdh-plugins/tree/main/workspaces/orchestrator/plugins/orchestrator-form-widgets).
 
-Alternatively, you can fork the plugin that provides the library and use it as a base for further changes.
-**However, you must still comply with the license terms.**
-In this scenario, you are responsible for managing updates and fixes, as backward compatibility is not guaranteed for forked versions.
+For domain-specific form controls, use the public Active widget API described below. You do not need to fork `orchestrator-form-widgets` or wait for a built-in widget.
 
-Currently, the Workflow execution RJSF form supports extending only one library at a time, meaning only a single implementation of `orchestratorFormApiRef` is active.
-You can fully replace the default implementation with your custom version by undeploying the original, [more info here](./extensibleForm.md).
+Forking the plugin remains an option for customizations outside the Active widget API scope (for example deeper form decorator changes). **However, you must still comply with the license terms**, and you are responsible for managing updates and fixes, as backward compatibility is not guaranteed for forked versions.
+
+The Workflow execution RJSF form still supports only one `orchestratorFormApiRef` implementation at a time. Custom widgets are registered by providing that API (for example with `FormWidgetsApi({ additionalWidgets })`) from your plugin. See [extensibleForm.md](./extensibleForm.md).
+
+## Creating custom Active widgets
+
+### Public Active API (`./active`)
+
+Import building blocks from:
+
+```ts
+import {
+  FormWidgetsApi,
+  defaultActiveWidgets,
+  useFetch,
+  useRetriggerEvaluate,
+  useTemplateUnitEvaluator,
+  useProcessingState,
+  useClearOnRetrigger,
+  applySelectorString,
+  evaluateFetchResponseSelectorTemplate,
+  useResolvedFieldHelp,
+  ErrorText,
+  FieldLabelWithHelp,
+  ExampleActiveWidget,
+  type UiProps,
+} from '@red-hat-developer-hub/backstage-plugin-orchestrator-form-widgets/active';
+```
+
+Use these hooks and components the same way built-in Active widgets do (see `ActiveBoolean` as the canonical implementation). Prefer `useFetch` so proxy, auth, retry, and `fetch:error:*` behavior stay consistent with built-ins.
+
+### Registering a custom widget
+
+Create a plugin that implements `orchestratorFormApiRef` with `FormWidgetsApi` and your widgets:
+
+```ts
+import { createApiFactory, createPlugin } from '@backstage/core-plugin-api';
+import { orchestratorFormApiRef } from '@red-hat-developer-hub/backstage-plugin-orchestrator-form-api';
+import {
+  FormWidgetsApi,
+  ExampleActiveWidget,
+} from '@red-hat-developer-hub/backstage-plugin-orchestrator-form-widgets/active';
+
+export const formApiFactory = createApiFactory({
+  api: orchestratorFormApiRef,
+  deps: {},
+  factory() {
+    return new FormWidgetsApi({
+      additionalWidgets: {
+        ExampleActiveWidget,
+        // MyCustomWidget,
+      },
+    });
+  },
+});
+
+export const myFormWidgetsPlugin = createPlugin({
+  id: 'my-form-widgets',
+  apis: [formApiFactory],
+});
+```
+
+For the new frontend system, register the same factory through an `ApiBlueprint` (same pattern as the built-in `orchestrator-form-widgets` plugin).
+
+`additionalWidgets` are merged on top of `defaultActiveWidgets`. If a key matches a built-in name, the additional widget wins.
+
+Deploy your plugin as the active `orchestratorFormApiRef` provider. Do not run a second competing form-widgets API implementation at the same time.
+
+### Reference example
+
+`ExampleActiveWidget` (`@alpha`) is a registration alias of `ActiveBoolean` (same behavior, custom `ui:widget` name). It is a teaching aid, **not** a production building block, and is **not** registered by default. Study [`ActiveBoolean.tsx`](../plugins/orchestrator-form-widgets/src/widgets/ActiveBoolean.tsx) for how to compose the public hooks; use `ExampleActiveWidget` only to practice `additionalWidgets` registration. After you register it as shown above, reference it from the workflow Input Schema:
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "tenantId": {
+      "type": "string",
+      "title": "Tenant ID"
+    },
+    "enableFeature": {
+      "type": "boolean",
+      "title": "Enable Feature",
+      "ui:widget": "ExampleActiveWidget",
+      "ui:props": {
+        "fetch:url": "https://api.example.com/features?tenant=$${{current.tenantId}}",
+        "fetch:response:value": "features.enabled",
+        "fetch:response:default": false,
+        "fetch:retrigger": ["current.tenantId"]
+      }
+    }
+  }
+}
+```
+
+Source: [`plugins/orchestrator-form-widgets/src/examples/ExampleActiveWidget.tsx`](../plugins/orchestrator-form-widgets/src/examples/ExampleActiveWidget.tsx).
+
+### API reference
+
+| Export                                                     | Kind      | Purpose                                        |
+| ---------------------------------------------------------- | --------- | ---------------------------------------------- |
+| `FormWidgetsApi`                                           | class     | Form API; accepts `{ additionalWidgets }`      |
+| `FormWidgetsApiOptions`                                    | type      | Constructor options                            |
+| `ActiveWidget`                                             | type      | Widget typed for Orchestrator form context     |
+| `defaultActiveWidgets`                                     | const     | Built-in widget registry                       |
+| `UiProps`                                                  | type      | Common `ui:props` keys                         |
+| `useFetch`                                                 | hook      | Fetch + retry + error handling from `ui:props` |
+| `useFetchAndEvaluate`                                      | hook      | Fetch + template evaluation (ActiveText-style) |
+| `useRetriggerEvaluate`                                     | hook      | Evaluate `fetch:retrigger` dependencies        |
+| `useTemplateUnitEvaluator`                                 | hook      | Template unit evaluator                        |
+| `useProcessingState`                                       | hook      | Form processing / Next-button loading          |
+| `useClearOnRetrigger`                                      | hook      | Clear value when dependencies change           |
+| `useResolvedFieldHelp`                                     | hook      | Resolve `ui:fieldHelp`                         |
+| `applySelectorString` / `Array` / `Object`                 | util      | JSONata response selectors                     |
+| `evaluateFetchResponseSelectorTemplate`                    | util      | Template-aware response selectors              |
+| `fetchWithRetry` / `FetchRetryOptions`                     | util      | Low-level retry helper                         |
+| `ErrorText`                                                | component | Error display                                  |
+| `FieldHelp` / `FieldLabelWithHelp` / `FieldWithHelpLayout` | component | Field help UI                                  |
+| `ExampleActiveWidget` (`@alpha`)                           | component | Registration alias of `ActiveBoolean`          |

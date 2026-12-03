@@ -1,5 +1,88 @@
 # @red-hat-developer-hub/backstage-plugin-orchestrator-backend-module-loki
 
+## 1.8.0
+
+### Minor Changes
+
+- fcf905c: Backstage version bump to v1.57.4
+
+### Patch Changes
+
+- Updated dependencies [fcf905c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.8.0
+
+## 1.7.0
+
+### Minor Changes
+
+- 07ae50f: Backstage version bump to v1.56.4
+
+### Patch Changes
+
+- Updated dependencies [8dfbd19]
+- Updated dependencies [6a72d20]
+- Updated dependencies [07ae50f]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.13.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.7.0
+
+## 1.6.2
+
+### Patch Changes
+
+- Updated dependencies [2c22798]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.2
+
+## 1.6.1
+
+### Patch Changes
+
+- Updated dependencies [f9236bd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.1
+
+## 1.6.0
+
+### Minor Changes
+
+- 0a42ebd: Bump minor after the release-2.1 cut so main patch versions do not collide with the maintenance line on npm.
+
+### Patch Changes
+
+- Updated dependencies [0a42ebd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.0
+
+## 1.5.2
+
+### Patch Changes
+
+- Updated dependencies [a577327]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.2
+
+## 1.5.1
+
+### Patch Changes
+
+- Updated dependencies [47fdead]
+- Updated dependencies [213b75e]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.1
+
+## 1.5.0
+
+### Minor Changes
+
+- 279803c: Backstage version bump to v1.54.6
+
+### Patch Changes
+
+- Updated dependencies [279803c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.10.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.0
+
 ## 1.4.1
 
 ### Patch Changes

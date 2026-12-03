@@ -1,5 +1,109 @@
 # @red-hat-developer-hub/backstage-plugin-orchestrator-backend
 
+## 8.16.0
+
+### Minor Changes
+
+- fcf905c: Backstage version bump to v1.57.4
+
+### Patch Changes
+
+- Updated dependencies [fcf905c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.8.0
+
+## 8.15.1
+
+### Patch Changes
+
+- 8881eb1: Updated dependency `isomorphic-git` to `^1.38.6`.
+
+## 8.15.0
+
+### Minor Changes
+
+- 07ae50f: Backstage version bump to v1.56.4
+
+### Patch Changes
+
+- b319862: Updated dependency `prettier` to `3.10.1`.
+- d25a6bd: Updated dependency `prettier` to `3.10.0`.
+- Updated dependencies [8dfbd19]
+- Updated dependencies [6a72d20]
+- Updated dependencies [07ae50f]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.13.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.7.0
+
+## 8.14.2
+
+### Patch Changes
+
+- 2c22798: reduce Data Index queries for workflow pages
+- Updated dependencies [2c22798]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.2
+
+## 8.14.1
+
+### Patch Changes
+
+- dc818df: Updated dependency `prettier` to `3.9.10`.
+- Updated dependencies [f9236bd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.1
+
+## 8.14.0
+
+### Minor Changes
+
+- 0a42ebd: Bump minor after the release-2.1 cut so main patch versions do not collide with the maintenance line on npm.
+
+### Patch Changes
+
+- a0b1bb1: Fix the Orchestrator runs list failing with `Invalid unit value NaN` when a workflow run has a missing or invalid `start` timestamp. The duration is now omitted instead of throwing.
+- Updated dependencies [0a42ebd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.6.0
+
+## 8.13.3
+
+### Patch Changes
+
+- fb4ecee: Updated dependency `prettier` to `3.9.9`.
+- Updated dependencies [a577327]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.2
+
+## 8.13.2
+
+### Patch Changes
+
+- 2bebbeb: Updated dependency `prettier` to `3.9.8`.
+- 22ab37c: Updated dependency `prettier` to `3.9.7`.
+
+## 8.13.1
+
+### Patch Changes
+
+- 47fdead: Remove unused dependencies and declare imports that were previously unlisted.
+- Updated dependencies [47fdead]
+- Updated dependencies [213b75e]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.1
+
+## 8.13.0
+
+### Minor Changes
+
+- 279803c: Backstage version bump to v1.54.6
+
+### Patch Changes
+
+- c7f1b5d: trim unused production exports and dead symbols
+- Updated dependencies [279803c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.10.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-node@1.5.0
+
 ## 8.12.1
 
 ### Patch Changes

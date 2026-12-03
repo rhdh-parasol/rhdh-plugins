@@ -1,5 +1,121 @@
 # @red-hat-developer-hub/backstage-plugin-orchestrator-form-widgets
 
+## 2.6.0
+
+### Minor Changes
+
+- bea8938: Expose a public Active widget API (`./active`) with hooks, types, base UI components, and additive registration via `FormWidgetsApi({ additionalWidgets })`, plus a reference `ExampleActiveWidget` and docs for creating custom Active widgets.
+- fcf905c: Backstage version bump to v1.57.4
+
+### Patch Changes
+
+- Updated dependencies [fcf905c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.15.0
+
+## 2.5.0
+
+### Minor Changes
+
+- 07ae50f: Backstage version bump to v1.56.4
+
+### Patch Changes
+
+- Updated dependencies [cc65d5f]
+- Updated dependencies [8dfbd19]
+- Updated dependencies [b319862]
+- Updated dependencies [6a72d20]
+- Updated dependencies [d25a6bd]
+- Updated dependencies [07ae50f]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.13.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.13.0
+
+## 2.4.1
+
+### Patch Changes
+
+- Updated dependencies [2c22798]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.2
+
+## 2.4.0
+
+### Minor Changes
+
+- 10926d3: Add optional on-demand field help (`ui:fieldHelp`) for Active form widgets, with markdown, external links, and locale fallback.
+
+### Patch Changes
+
+- Updated dependencies [dc818df]
+- Updated dependencies [f9236bd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.1
+
+## 2.3.0
+
+### Minor Changes
+
+- 0a42ebd: Bump minor after the release-2.1 cut so main patch versions do not collide with the maintenance line on npm.
+
+### Patch Changes
+
+- Updated dependencies [0a42ebd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.0
+
+## 2.2.2
+
+### Patch Changes
+
+- Updated dependencies [fb4ecee]
+- Updated dependencies [a577327]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.3
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.3
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.1
+
+## 2.2.1
+
+### Patch Changes
+
+- Updated dependencies [2bebbeb]
+- Updated dependencies [22ab37c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.2
+
+## 2.2.0
+
+### Minor Changes
+
+- 6e943b6: Add ActiveBoolean widget for dynamic boolean form fields with fetch capabilities
+
+### Patch Changes
+
+- 47fdead: Remove unused dependencies and declare imports that were previously unlisted.
+- Updated dependencies [47fdead]
+- Updated dependencies [213b75e]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.1
+
+## 2.1.0
+
+### Minor Changes
+
+- 279803c: Backstage version bump to v1.54.6
+
+### Patch Changes
+
+- 0834ef8: Updated dependency `jsonata` to `^2.2.1`.
+- Updated dependencies [279803c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.10.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.0
+
 ## 2.0.0
 
 ### Major Changes

@@ -1,5 +1,145 @@
 # @red-hat-developer-hub/backstage-plugin-orchestrator
 
+## 6.5.0
+
+### Minor Changes
+
+- fcf905c: Backstage version bump to v1.57.4
+
+### Patch Changes
+
+- Updated dependencies [fcf905c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.15.0
+
+## 6.4.0
+
+### Minor Changes
+
+- 07ae50f: Backstage version bump to v1.56.4
+- 97af548: Add Workflow Builder start-from-scratch: Create menu entry, builder page with identity panel and canvas, starter files, and unsaved-changes close flow.
+
+### Patch Changes
+
+- b319862: Updated dependency `prettier` to `3.10.1`.
+- d25a6bd: Updated dependency `prettier` to `3.10.0`.
+- Updated dependencies [cc65d5f]
+- Updated dependencies [8dfbd19]
+- Updated dependencies [b319862]
+- Updated dependencies [6a72d20]
+- Updated dependencies [d25a6bd]
+- Updated dependencies [07ae50f]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.14.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.13.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.13.0
+
+## 6.3.2
+
+### Patch Changes
+
+- 2c22798: reduce Data Index queries for workflow pages
+- Updated dependencies [2c22798]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.2
+
+## 6.3.1
+
+### Patch Changes
+
+- dc818df: Updated dependency `prettier` to `3.9.10`.
+- Updated dependencies [dc818df]
+- Updated dependencies [f9236bd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.1
+
+## 6.3.0
+
+### Minor Changes
+
+- 0a42ebd: Bump minor after the release-2.1 cut so main patch versions do not collide with the maintenance line on npm.
+
+### Patch Changes
+
+- Updated dependencies [0a42ebd]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.12.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.13.0
+
+## 6.2.5
+
+### Patch Changes
+
+- fb4ecee: Updated dependency `prettier` to `3.9.9`.
+- Updated dependencies [fb4ecee]
+- Updated dependencies [a577327]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.3
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.3
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.1
+
+## 6.2.4
+
+### Patch Changes
+
+- 40735a7: Add an Orchestrator sidebar item via `SidebarItemBlueprint` and rely on app-defaults navigation instead of a custom nav module in the NFS app and plugin playground.
+
+## 6.2.3
+
+### Patch Changes
+
+- f5f0d02: Updated translations for RHDH 2.1 (s3297).
+
+## 6.2.2
+
+### Patch Changes
+
+- 2bebbeb: Updated dependency `prettier` to `3.9.8`.
+- 22ab37c: Updated dependency `prettier` to `3.9.7`.
+- Updated dependencies [2bebbeb]
+- Updated dependencies [22ab37c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.2
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.2
+
+## 6.2.1
+
+### Patch Changes
+
+- 99d7b85: Updated the workflow instance Inputs card to use the same nested rendering format.
+
+## 6.2.0
+
+### Minor Changes
+
+- 089172b: Disable the scaffolder Choose button for unavailable orchestrator workflow templates via the app-defaults TemplateCard action extension.
+
+### Patch Changes
+
+- 47fdead: Remove unused dependencies and declare imports that were previously unlisted.
+- Updated dependencies [47fdead]
+- Updated dependencies [213b75e]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.1
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.1
+
+## 6.1.0
+
+### Minor Changes
+
+- 279803c: Backstage version bump to v1.54.6
+
+### Patch Changes
+
+- 99da62c: Fix All Runs table column order resetting to default after sorting. Dragged column positions are now preserved across sort and data refetch operations.
+- 1e3a2fb: Fix Orchestrator empty state layout on wide viewports by targeting MuiGrid selectors instead of deprecated BackstageEmptyState class names.
+- c7f1b5d: trim unused production exports and dead symbols
+- 8e9abb8: Export named NFS extensions and add a Recipe A test so an unattached Workflows blueprint cannot pass silently.
+- Updated dependencies [279803c]
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-common@3.10.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-api@2.11.0
+  - @red-hat-developer-hub/backstage-plugin-orchestrator-form-react@2.12.0
+
 ## 6.0.0
 
 ### Major Changes

@@ -28,11 +28,14 @@ import {
   createFrontendModule,
   createFrontendPlugin,
   PageBlueprint,
+  type OverridableExtensionDefinition,
 } from '@backstage/frontend-plugin-api';
 import { TranslationBlueprint } from '@backstage/plugin-app-react';
 import { EntityContentBlueprint } from '@backstage/plugin-catalog-react/alpha';
 
 import { unstable_ClassNameGenerator as ClassNameGenerator } from '@mui/material/className';
+
+import { SidebarItemBlueprint } from '@red-hat-developer-hub/backstage-plugin-app-react';
 
 import { orchestratorApiRef, OrchestratorClient } from './api';
 import OrchestratorIcon from './components/OrchestratorIcon';
@@ -41,6 +44,7 @@ import {
   entityWorkflowRouteRef,
   executeWorkflowRouteRef,
   orchestratorRootRouteRef,
+  workflowBuilderRouteRef,
   workflowInstanceRouteRef,
   workflowRouteRef,
   workflowRunsRouteRef,
@@ -53,7 +57,11 @@ ClassNameGenerator.configure(componentName => {
     : `v5-${componentName}`;
 });
 
-const orchestratorPage = PageBlueprint.make({
+/**
+ * Orchestrator page extension for the new frontend system.
+ * @public
+ */
+export const orchestratorPage = PageBlueprint.make({
   params: {
     path: '/orchestrator',
     routeRef: orchestratorRootRouteRef,
@@ -64,7 +72,29 @@ const orchestratorPage = PageBlueprint.make({
   },
 });
 
-const orchestratorApi = ApiBlueprint.make({
+/**
+ * Orchestrator page extension for the new frontend system.
+ *
+ * The cast keeps the emitted declaration portable while
+ * `@red-hat-developer-hub/backstage-plugin-app-react` still ships a nested
+ * `@backstage/frontend-plugin-api` 0.18 copy. Drop it once app-react releases
+ * with `@backstage/frontend-plugin-api` 1.0 (see rhdh-plugins#5781).
+ * @public
+ */
+export const orchestratorSidebarItem = SidebarItemBlueprint.make({
+  params: {
+    title: 'Orchestrator',
+    to: '/orchestrator',
+    group: 'admin',
+    requiresRoute: true,
+  },
+}) as OverridableExtensionDefinition;
+
+/**
+ * Orchestrator API extension for the new frontend system.
+ * @public
+ */
+export const orchestratorApi = ApiBlueprint.make({
   params: defineParams =>
     defineParams(
       createApiFactory({
@@ -90,7 +120,11 @@ const isOrchestratorCatalogTabAvailable = (entity: {
   metadata?: { annotations?: Record<string, string> };
 }) => Boolean(entity.metadata?.annotations?.['orchestrator.io/workflows']);
 
-const orchestratorEntityContent = EntityContentBlueprint.make({
+/**
+ * Workflows entity content extension for the catalog.
+ * @public
+ */
+export const orchestratorEntityContent = EntityContentBlueprint.make({
   name: 'workflows',
   params: {
     path: '/workflows',
@@ -116,13 +150,19 @@ const orchestratorTranslation = TranslationBlueprint.make({
  */
 export default createFrontendPlugin({
   pluginId: 'orchestrator',
-  extensions: [orchestratorPage, orchestratorApi, orchestratorEntityContent],
+  extensions: [
+    orchestratorPage,
+    orchestratorSidebarItem,
+    orchestratorApi,
+    orchestratorEntityContent,
+  ],
   routes: {
     root: orchestratorRootRouteRef,
     workflow: workflowRouteRef,
     workflowRuns: workflowRunsRouteRef,
     workflowInstance: workflowInstanceRouteRef,
     executeWorkflow: executeWorkflowRouteRef,
+    workflowBuilder: workflowBuilderRouteRef,
     entityWorkflow: entityWorkflowRouteRef,
     entityInstance: entityInstanceRouteRef,
   },
@@ -141,6 +181,8 @@ export const orchestratorTranslationsModule = createFrontendModule({
   pluginId: 'app',
   extensions: [orchestratorTranslation],
 });
+
+export { orchestratorTemplateCardModule } from './templateCard';
 
 export {
   orchestratorTranslationRef,

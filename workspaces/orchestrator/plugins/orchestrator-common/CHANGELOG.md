@@ -1,5 +1,62 @@
 ## @red-hat-developer-hub/backstage-plugin-orchestrator-common [1.13.1](https://github.com/janus-idp/backstage-plugins/compare/@red-hat-developer-hub/backstage-plugin-orchestrator-common@1.13.0...@red-hat-developer-hub/backstage-plugin-orchestrator-common@1.13.1) (2024-08-02)
 
+## 3.14.0
+
+### Minor Changes
+
+- fcf905c: Backstage version bump to v1.57.4
+
+## 3.13.0
+
+### Minor Changes
+
+- 07ae50f: Backstage version bump to v1.56.4
+
+### Patch Changes
+
+- 8dfbd19: Updated dependency `@openapitools/openapi-generator-cli` to `2.42.2`.
+- 6a72d20: Updated dependency `@openapitools/openapi-generator-cli` to `2.42.1`.
+
+## 3.12.2
+
+### Patch Changes
+
+- 2c22798: reduce Data Index queries for workflow pages
+
+## 3.12.1
+
+### Patch Changes
+
+- f9236bd: Updated dependency `@openapitools/openapi-generator-cli` to `2.42.0`.
+
+## 3.12.0
+
+### Minor Changes
+
+- 0a42ebd: Bump minor after the release-2.1 cut so main patch versions do not collide with the maintenance line on npm.
+
+## 3.11.1
+
+### Patch Changes
+
+- a577327: Updated dependency `@openapitools/openapi-generator-cli` to `2.41.0`.
+
+## 3.11.0
+
+### Minor Changes
+
+- 213b75e: Support nested objects in `orchestrator.rjsf-widgets` configuration for hierarchical widget parameter organization.
+
+### Patch Changes
+
+- 47fdead: Remove unused dependencies and declare imports that were previously unlisted.
+
+## 3.10.0
+
+### Minor Changes
+
+- 279803c: Backstage version bump to v1.54.6
+
 ## 3.9.0
 
 ### Minor Changes
