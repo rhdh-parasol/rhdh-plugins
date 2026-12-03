@@ -34,6 +34,13 @@ backstage-cli install ./dynamic-plugins-root
 
 Runtime requirements: Node.js 22 or 24, and `skopeo` on `PATH` for OCI plugin support. `npm` is also expected on `PATH` for NPM-sourced plugins.
 
+When the main configuration contains both a `ref://<name>` default and a
+pathless `oci://<image>:{{inherit}}` override for the same unambiguous included
+OCI plugin, they form one configuration regardless of their order. Fields in
+the OCI override take precedence; omitted fields retain the ref's defaults.
+As with other plugin overrides, `pluginConfig` is replaced as a whole when
+specified. An override can enable or disable the resulting plugin.
+
 ## How RHDH consumes it
 
 The init container invokes the wrapper `install-dynamic-plugins.sh /dynamic-plugins-root`, which delegates to the bin installed via `yarn install` from this package (see [redhat-developer/rhdh#4908](https://github.com/redhat-developer/rhdh/pull/4908)). Node.js is already present in the runtime image (it runs the Backstage backend), and `skopeo` is installed for OCI inspection — no new system packages are required.
