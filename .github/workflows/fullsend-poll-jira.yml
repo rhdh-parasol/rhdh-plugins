@@ -8,7 +8,8 @@ name: fullsend Jira poll
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 9 * * *"
+      timezone: "America/Toronto"
   workflow_dispatch: {}
 
 permissions:
