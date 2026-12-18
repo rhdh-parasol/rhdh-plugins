@@ -20,6 +20,7 @@ import { log } from './log';
 import { type OciImageCache } from './image-cache';
 import { npmPluginKey } from './npm-key';
 import {
+  OCI_REGEX,
   ociPluginKey,
   type ParsedOciKey,
   tryParseOciRegistryAndPath,
@@ -317,6 +318,12 @@ function copyPluginFields(
   const skipSet = new Set<string>(skip);
   for (const [k, v] of Object.entries(src)) {
     if (skipSet.has(k) || isForbiddenKey(k)) continue;
+    if (
+      (k === 'enabled' || k === 'disabled') &&
+      typeof v !== 'boolean' &&
+      typeof dst[k] === 'boolean'
+    )
+      continue;
     safeSet(dst, k, v);
   }
   // When the override introduces a valid boolean activation field, clear the
@@ -326,7 +333,7 @@ function copyPluginFields(
   // isPluginDisabled and should not displace a valid value on dst.
   if (typeof src.enabled === 'boolean' && 'disabled' in dst)
     delete (dst as Record<string, unknown>).disabled;
-  if (typeof src.disabled === 'boolean' && 'enabled' in dst)
+  else if (typeof src.disabled === 'boolean' && 'enabled' in dst)
     delete (dst as Record<string, unknown>).enabled;
 }
 
@@ -356,6 +363,84 @@ type IncludePluginList = readonly [
   file: string,
   plugins: readonly PluginSpec[],
 ];
+
+/**
+ * A main config may contain a default ref and a user pathless inherit entry
+ * for the same included OCI plugin. Fold only an unambiguous one-to-one pair
+ * before the disabled pass, so the user fields override the ref fields and a
+ * disabled image does not leave a dangling ref behind. All other duplicates
+ * and unresolved or ambiguous references keep their normal error handling.
+ */
+export function coalesceRefInheritOverrides(
+  includePluginLists: ReadonlyArray<IncludePluginList>,
+  mainPlugins: ReadonlyArray<PluginSpec>,
+): PluginSpec[] {
+  const included = includePluginLists.flatMap(([, plugins]) => plugins);
+  const replacements = new Map<number, PluginSpec>();
+  const removed = new Set<number>();
+
+  for (const [refIndex, ref] of mainPlugins.entries()) {
+    if (typeof ref.package !== 'string' || !isRefUrl(ref.package)) continue;
+    const name = ref.package.slice(REF_PROTO.length);
+    if (!name) continue;
+    if (mainPlugins.filter(p => p.package === ref.package).length !== 1)
+      continue;
+
+    const named = included.filter(
+      p =>
+        typeof p.package === 'string' && extractPluginName(p.package) === name,
+    );
+    if (named.length !== 1) continue;
+    const base = named[0] as PluginSpec;
+    const baseMatch = OCI_REGEX.exec(base.package);
+    if (!baseMatch || baseMatch[2] === '{{inherit}}') continue;
+    const registry = baseMatch[1] as string;
+    // More than one included entry from an image may mean multiple plugins,
+    // or an existing duplicate. Leave both cases to the ordinary checks.
+    if (
+      included.filter(
+        p =>
+          typeof p.package === 'string' &&
+          tryParseOciRegistryAndPath(p.package)?.registry === registry,
+      ).length !== 1
+    )
+      continue;
+
+    const inheritPackage = `${registry}:{{inherit}}`;
+    const overrides = mainPlugins
+      .map((plugin, index) => ({ plugin, index }))
+      .filter(({ plugin }) => plugin.package === inheritPackage);
+    if (overrides.length !== 1) continue;
+    // Leave any additional same-image OCI entries to the existing duplicate
+    // and ambiguity checks, even if the proposed override is disabled.
+    if (
+      mainPlugins.filter(
+        p =>
+          typeof p.package === 'string' &&
+          tryParseOciRegistryAndPath(p.package)?.registry === registry,
+      ).length !== 1
+    )
+      continue;
+    const { plugin: override, index: overrideIndex } = overrides[0]!;
+    const combined: PluginSpec = { package: inheritPackage };
+    copyPluginFields(ref, combined, [
+      'package',
+      'version',
+      'last_modified_level',
+    ]);
+    copyPluginFields(override, combined, [
+      'package',
+      'version',
+      'last_modified_level',
+    ]);
+    replacements.set(overrideIndex, combined);
+    removed.add(refIndex);
+  }
+
+  return mainPlugins.flatMap((plugin, index) =>
+    removed.has(index) ? [] : [replacements.get(index) ?? plugin],
+  );
+}
 
 type EntryState = { disabled: boolean; level: number };
 

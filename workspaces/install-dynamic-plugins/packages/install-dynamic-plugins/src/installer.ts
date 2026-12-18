@@ -38,6 +38,7 @@ import { installOciPlugin } from './installer-oci';
 import { createLock, registerLockCleanup, removeLock } from './lock-file';
 import { log } from './log';
 import {
+  coalesceRefInheritOverrides,
   deepMerge,
   filterDisabledOciPlugins,
   mergePlugin,
@@ -241,8 +242,10 @@ async function loadDynamicPluginsConfig(
  * before merging. Without this pass an OCI plugin marked `disabled: true`
  * at level 1 would still trigger a `skopeo` round-trip during the level-0
  * merge — wasted work and a footgun in restricted-network init containers.
+ *
+ * @internal
  */
-async function loadAllPlugins(
+export async function loadAllPlugins(
   content: DynamicPluginsConfig,
   configFileAbs: string,
   configDir: string,
@@ -277,7 +280,10 @@ async function loadAllPlugins(
     }
     includeLists.push([inc, plugins]);
   }
-  const mainPlugins = content.plugins ?? [];
+  const mainPlugins = coalesceRefInheritOverrides(
+    includeLists,
+    content.plugins ?? [],
+  );
 
   const disabledRegistries = preMergeOciDisabledState(
     includeLists,
