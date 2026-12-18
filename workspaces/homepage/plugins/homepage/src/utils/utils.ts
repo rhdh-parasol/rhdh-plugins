@@ -13,13 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-export const getDismissedEntityIllustrationUsers = () => {
+export const getDismissedEntityIllustrationUsers = (): string[] => {
   const dismissedEntityIllustrationUsers = localStorage.getItem(
     'homepage/dismissedEntityIllustrationUsers',
   );
-  return dismissedEntityIllustrationUsers
-    ? JSON.parse(dismissedEntityIllustrationUsers)
-    : [];
+  if (!dismissedEntityIllustrationUsers) {
+    return [];
+  }
+  try {
+    const parsed = JSON.parse(dismissedEntityIllustrationUsers);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 };
 
 export const addDismissedEntityIllustrationUsers = (username: string) => {
