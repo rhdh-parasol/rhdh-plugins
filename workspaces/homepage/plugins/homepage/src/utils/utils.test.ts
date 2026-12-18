@@ -35,6 +35,32 @@ describe('Entity Illustration Dismissal Utils', () => {
       localStorage.setItem(key, JSON.stringify(['user1']));
       expect(getDismissedEntityIllustrationUsers()).toEqual(['user1']);
     });
+
+    it.each([
+      ['invalid JSON', '{not valid json'],
+      ['null', 'null'],
+      ['an object', '{}'],
+      ['a string', '"user1"'],
+      ['a number', '42'],
+    ])(
+      'should return an empty array if stored value is %s',
+      (_label, value) => {
+        localStorage.setItem(key, value);
+        expect(getDismissedEntityIllustrationUsers()).toEqual([]);
+      },
+    );
+
+    it('should not write to localStorage when stored value is malformed', () => {
+      localStorage.setItem(key, '{not valid json');
+      const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
+      try {
+        getDismissedEntityIllustrationUsers();
+        expect(setItemSpy).not.toHaveBeenCalled();
+        expect(localStorage.getItem(key)).toBe('{not valid json');
+      } finally {
+        setItemSpy.mockRestore();
+      }
+    });
   });
 
   describe('addDismissedEntityIllustrationUsers', () => {
@@ -50,6 +76,16 @@ describe('Entity Illustration Dismissal Utils', () => {
       const stored = JSON.parse(localStorage.getItem(key) || '[]');
       expect(stored).toEqual(['user1']);
     });
+
+    it.each([
+      ['invalid JSON', '{not valid json'],
+      ['null', 'null'],
+      ['an object', '{}'],
+    ])('should store a valid list if stored value is %s', (_label, value) => {
+      localStorage.setItem(key, value);
+      addDismissedEntityIllustrationUsers('user1');
+      expect(JSON.parse(localStorage.getItem(key) || '')).toEqual(['user1']);
+    });
   });
 
   describe('hasEntityIllustrationUserDismissed', () => {
@@ -60,6 +96,16 @@ describe('Entity Illustration Dismissal Utils', () => {
 
     it('should return false if username is not in localStorage', () => {
       localStorage.setItem(key, JSON.stringify(['user2']));
+      expect(hasEntityIllustrationUserDismissed('user1')).toBe(false);
+    });
+
+    it.each([
+      ['invalid JSON', '{not valid json'],
+      ['null', 'null'],
+      ['an object', '{}'],
+      ['a string containing the username', '"user1"'],
+    ])('should return false if stored value is %s', (_label, value) => {
+      localStorage.setItem(key, value);
       expect(hasEntityIllustrationUserDismissed('user1')).toBe(false);
     });
   });
